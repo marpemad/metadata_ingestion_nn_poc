@@ -17,11 +17,10 @@ def olap_reader(spark: SparkSession, options: Dict[str, Any]) -> DataFrame:
     # if XMLA libs are not present, we **fallback** to a sample CSV export.
     
     try:
-        # Example with 'olap.xmla' (if installed): you'd implement MDX -> rows here.
         # from olap.xmla.xmla import XMLAProvider
         # provider = XMLAProvider()
         # connect & execute MDX... convert rows -> Spark DataFrame
-        raise ImportError("XMLA client not installed in this runtime")
+        raise ImportError("XMLA client failed")
     except Exception:
         fallback = options.get("fallback_csv_path")
         return spark.read.option("header", True).csv(fallback)

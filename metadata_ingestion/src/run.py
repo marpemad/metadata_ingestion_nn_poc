@@ -1,20 +1,14 @@
 import logging
 import sys
-from typing import List, Optional
 
 from delta import configure_spark_with_delta_pip
 from pyspark.sql import SparkSession
 
 from config import AZURE_STORAGE_KEY, REPO_ROOT, SOURCES_YAML_PATH
-
-src_path = REPO_ROOT / "src"
-if str(src_path) not in sys.path:
-    sys.path.insert(0, str(src_path))
-
 from ingestion_framework.framework import run
 
 
-def main(argv: Optional[List[str]] = None) -> None:
+def main():
     logging.basicConfig(
         level=logging.INFO,
         format="%(asctime)s %(levelname)s [%(name)s] %(message)s",

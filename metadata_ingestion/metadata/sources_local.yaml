@@ -2,7 +2,6 @@ version: 1
 defaults:
   raw_base: ./_lake/raw 
   hub_base: ./_lake/hub 
-  checkpoint_base: ./_lake/_checkpoints
   domain: sales
 
 sources:
@@ -31,7 +30,7 @@ sources:
     hub_primary_keys: ["order_id"]
 
   - id: cube_sales_olap
-    enabled: true   
+    enabled: false   
     type: olap
     domain: sales
     entity: cube_sales

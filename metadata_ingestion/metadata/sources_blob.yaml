@@ -2,7 +2,6 @@ version: 1
 defaults:
   raw_base: wasbs://raw@storagepoc129.blob.core.windows.net/raw
   hub_base: wasbs://hub@storagepoc129.blob.core.windows.net/hub¡
-  checkpoint_base: wasbs://checkpoints@storagepoc129.blob.core.windows.net/checkpoints
   domain: sales
 
 sources:
@@ -31,7 +30,7 @@ sources:
     hub_primary_keys: ["order_id"]
 
   - id: cube_sales_olap
-    enabled: true   
+    enabled: false   
     type: olap
     domain: sales
     entity: cube_sales

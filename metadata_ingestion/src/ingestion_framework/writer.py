@@ -7,7 +7,7 @@ from typing import List, Optional
 logger = logging.getLogger(__name__)
 
 def write_raw(df: DataFrame, path: str, partitions: List[str]):
-    logger.info("Writing RAW data to %s with partitions=%s", path, partitions or "[]")
+    logger.debug("Writing RAW data to %s with partitions=%s", path, partitions or "[]")
     (df.write
        .mode("append")
        .partitionBy(*partitions)
@@ -15,10 +15,10 @@ def write_raw(df: DataFrame, path: str, partitions: List[str]):
        .save(path))
     logger.info("RAW write completed for %s", path)
 
-def write_hub(df: DataFrame, path: str, keys: List[str], checkpoint_base: Optional[str], source_id: str):
+def write_hub(df: DataFrame, path: str, keys: List[str], source_id: str):
     # If table exists: MERGE (upsert). Else: write in Delta.
     df.sparkSession.sql("SET spark.databricks.delta.schema.autoMerge.enabled=true")
-    logger.info("Writing HUB data for source=%s to %s (keys=%s, checkpoint_base=%s)", source_id, path, keys or "[]", checkpoint_base)
+    logger.debug("Writing HUB data for source=%s to %s (keys=%s)", source_id, path, keys or "[]")
     if DeltaTable.isDeltaTable(df.sparkSession, path):
         delta = DeltaTable.forPath(df.sparkSession, path)
         cond = " AND ".join([f"t.{k} = s.{k}" for k in keys]) if keys else "false"
